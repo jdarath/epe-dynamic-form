@@ -6,7 +6,12 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: "jsdom",
+    globals: true,
+    server: {
+      deps: {
+        inline: [/@mui\/material/],
+      },
+    },
     setupFiles: "./src/test/setup.ts",
-    globals: true
   },
 })
