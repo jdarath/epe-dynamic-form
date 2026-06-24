@@ -1,73 +1,118 @@
-# React + TypeScript + Vite
+# EPE Dynamic Form Assessment
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript application that dynamically renders asset forms based on a configuration-driven approach.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Dynamic asset selection
+- Dynamic form rendering from configuration
+- React Hook Form integration
+- Zod validation schemas
+- Material UI interface
+- Success notifications
+- Unit tests with Vitest and React Testing Library
 
-## React Compiler
+## Supported Assets
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Transformer
 
-## Expanding the ESLint configuration
+Fields:
+- KVA Rating
+- Cooling Type
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Section
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Fields:
+- Grounded Neutral
+- Conductor Type
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Breaker
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+No fields were specified in the requirements. A valid submission can be performed with the asset selection only.
+
+## Validation
+
+Validation rules are implemented using Zod schemas and are specific to each asset type.
+
+Examples:
+
+- Transformer
+  - KVA Rating must be a positive number
+  - Cooling Type is required
+
+- Section
+  - Conductor Type must contain at least 3 characters
+
+## Technology Stack
+
+- React
+- TypeScript
+- Material UI
+- React Hook Form
+- Zod
+- Vitest
+- React Testing Library
+- Vite
+
+## Installation
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Running the Application
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+Application will be available at:
+
+```txt
+http://localhost:5173
+```
+
+## Running Tests
+
+```bash
+npm run test
+```
+
+Interactive test runner:
+
+```bash
+npm run test:ui
+```
+
+Coverage report:
+
+```bash
+npm run test:coverage
+```
+
+## Project Structure
+
+```txt
+src/
+├── components/
+│   ├── dynamicFields/
+│   └── epeForm/
+├── schemas/
+├── styles/
+├── test/
+├── types/
+└── views/
+```
+
+## Assumptions
+
+- Breaker-specific fields were not provided in the assessment requirements, therefore the Breaker asset uses an empty schema and can be submitted without additional inputs.
+- Validation messages are displayed inline for all supported field types.
+- After a successful submission:
+  - Form values are cleared
+  - Asset selection is reset
+  - A success notification is displayed
+
+## Author
+
+Assessment completed by Antonio Salinas
